@@ -3,27 +3,27 @@ using System.Runtime.InteropServices;
 
 namespace PongGame
 {
-    // Executa o jogo em uma thread separada da interface gráfica
+    // executa o jogo em uma thread separada da interface grafica
     public class MotorJogo
     {
-        private const int IntervaloMs = 16; // cerca de 60 atualizações por segundo
+        private const int IntervaloMs = 16; 
 
         private readonly Jogo _jogo;
 
-        // Garante que apenas uma thread por vez acesse o jogo e os comandos
+        // garante que apenas uma thread por vez acesse o jogo e os comandos
         private readonly object _trava = new object();
 
-        // Sinalizado: a thread executa. Não sinalizado: a thread fica bloqueada (pausa)
+        // sinalizado: a thread executa
+        // não sinalizado: a thread fica bloqueada
         private readonly ManualResetEventSlim _executar = new ManualResetEventSlim(false);
 
-        // Sinalizado quando a thread deve terminar
+        // sinalizado quando a thread deve terminar
         private readonly ManualResetEventSlim _encerrar = new ManualResetEventSlim(false);
 
         private Thread? _thread;
         private Comandos _comandos;
         private bool _encerrado;
 
-        // Disparado dentro da trava: quem assinar NÃO deve bloquear (usar BeginInvoke)
         public event Action<EstadoJogo>? EstadoAtualizado;
 
         public MotorJogo(Jogo jogo)
@@ -68,7 +68,7 @@ namespace PongGame
             }
         }
 
-        // Encerra a thread e espera ela terminar
+        // encerra a thread e espera ela terminar
         public void Encerrar()
         {
             if (_encerrado) return;
@@ -100,17 +100,16 @@ namespace PongGame
             }
         }
 
-        // Método executado pela thread do jogo
+        // metodo executado pela thread do jogo
         private void Executar()
         {
-            // Melhora a precisão das esperas no Windows (padrão: cerca de 15,6 ms)
             timeBeginPeriod(1);
 
             var cronometro = new Stopwatch();
 
             while (true)
             {
-                _executar.Wait(); // bloqueia aqui enquanto o jogo não está em andamento
+                _executar.Wait(); // bloqueia aqui enquanto o jogo não esta em andamento
                 cronometro.Restart();
 
                 lock (_trava)
@@ -127,7 +126,6 @@ namespace PongGame
 
                 int espera = IntervaloMs - (int)cronometro.ElapsedMilliseconds;
 
-                // A espera é interrompida imediatamente se houver pedido de encerramento
                 if (espera > 0 && _encerrar.Wait(espera)) break;
             }
 
