@@ -55,3 +55,5 @@ dotnet run --project PongGame
 - `lock` protege os dados compartilhados entre a thread do jogo e a da interface.
 - `BeginInvoke` envia cada novo estado para a thread da interface.
 - Ao fechar a janela, o encerramento é sinalizado e `Join` aguarda o fim da thread.
+
+https://github.com/Igor-RC/Pong_POO/raw/main/video2.mp4
