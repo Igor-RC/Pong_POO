@@ -32,12 +32,12 @@ namespace PongGame
                 ClientSize.Height / (float)Jogo.AlturaArea);
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
-            using var linha = new Pen(Color.DimGray, 3) { DashStyle = DashStyle.Dash };
+            using var linha = new Pen(Color.DimGray, 2) { DashStyle = DashStyle.Dash };
             g.DrawLine(linha, Jogo.LarguraArea / 2, 0, Jogo.LarguraArea / 2, Jogo.AlturaArea);
 
-            g.FillRectangle(Brushes.DeepSkyBlue, _estado.Raquete1);
-            g.FillRectangle(Brushes.Orange, _estado.Raquete2);
-            g.FillEllipse(Brushes.White, _estado.Bola);
+            g.FillRectangle(Brushes.Blue, _estado.Raquete1);
+            g.FillRectangle(Brushes.Red, _estado.Raquete2);
+            g.FillEllipse(Brushes.Orange, _estado.Bola);
 
             string mensagem = _estado.Situacao switch
             {

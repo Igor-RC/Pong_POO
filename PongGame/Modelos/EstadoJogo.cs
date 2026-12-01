@@ -11,5 +11,6 @@ namespace PongGame
         int Pontos1,
         int Pontos2,
         SituacaoJogo Situacao,
-        string? Vencedor);
+        string? Vencedor,
+        int Batidas);
 }

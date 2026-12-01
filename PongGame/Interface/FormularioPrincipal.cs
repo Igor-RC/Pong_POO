@@ -9,6 +9,7 @@ namespace PongGame
         private readonly BotaoSemFoco _btnIniciar;
         private readonly BotaoSemFoco _btnPausar;
         private readonly BotaoSemFoco _btnReiniciar;
+        private readonly GerenciadorSom _som = new GerenciadorSom();
 
         private Comandos _comandos;
         private SituacaoJogo _situacao = SituacaoJogo.Parado;
@@ -18,6 +19,7 @@ namespace PongGame
             SuspendLayout();
 
             Text = "Pong";
+            BackColor = Color.White;
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(840, 650);
@@ -40,22 +42,36 @@ namespace PongGame
                 Size = new Size(Jogo.LarguraArea, Jogo.AlturaArea)
             };
 
-            _btnIniciar = CriarBotao("Iniciar", 205);
-            _btnPausar = CriarBotao("Pausar", 355);
-            _btnReiniciar = CriarBotao("Reiniciar", 505);
+            _btnIniciar = CriarBotao("INICIAR", 205);
+            _btnPausar = CriarBotao("PAUSAR", 355);
+            _btnReiniciar = CriarBotao("REINICIAR", 505);
 
             var lblAjuda = new Label
             {
                 Location = new Point(20, 620),
                 Size = new Size(800, 25),
                 TextAlign = ContentAlignment.MiddleCenter,
-                Text = "Jogador 1: W e S          Jogador 2: setas para cima e para baixo"
+                Text = "Jogador 1: W e S          Jogador 2: Setas para Cima e para Baixo"
             };
 
             Controls.AddRange(new Control[]
             {
                 _lblPlacar, _painel, _btnIniciar, _btnPausar, _btnReiniciar, lblAjuda
             });
+
+
+            var logo = new PictureBox
+            {
+                Location = new Point(20, 10),
+                Size = new Size(120, 45),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Image = Image.FromFile(
+                    Path.Combine(AppContext.BaseDirectory, "Imagens", "logo.png"))
+            };
+            Controls.Add(logo);
+            logo.BringToFront();
+
+
 
             ResumeLayout(false);
 
@@ -79,7 +95,10 @@ namespace PongGame
             {
                 Text = texto,
                 Location = new Point(x, 572),
-                Size = new Size(130, 40)
+                Size = new Size(130, 40),
+                BackColor = Color.SteelBlue,
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat
             };
         }
 
@@ -116,9 +135,10 @@ namespace PongGame
             _btnIniciar.Enabled = _situacao == SituacaoJogo.Parado;
             _btnPausar.Enabled = _situacao == SituacaoJogo.EmAndamento ||
                                  _situacao == SituacaoJogo.Pausado;
-            _btnPausar.Text = _situacao == SituacaoJogo.Pausado ? "Continuar" : "Pausar";
+            _btnPausar.Text = _situacao == SituacaoJogo.Pausado ? "CONTINUAR" : "PAUSAR";
 
             _painel.Exibir(estado);
+            _som.Processar(estado);
         }
 
         // Tecla pressionada (intercepta as setas antes do tratamento padrão do Windows)

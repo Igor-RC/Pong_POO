@@ -5,12 +5,12 @@ namespace PongGame
     {
         public const int LarguraArea = 800;
         public const int AlturaArea = 500;
-        public const int PontuacaoVitoria = 5;
+        public const int PontuacaoVitoria = 11;
 
-        private const int MargemRaquete = 20;
-        private const int LarguraRaquete = 12;
-        private const int AlturaRaquete = 90;
-        private const int VelocidadeRaquete = 8;
+        private const int MargemRaquete = 10;
+        private const int LarguraRaquete = 8;
+        private const int AlturaRaquete = 50;
+        private const int VelocidadeRaquete = 15;
         private const int QuadrosAntesDoSaque = 45; // cerca de 0,75 s
 
         private readonly Bola _bola;
@@ -18,6 +18,7 @@ namespace PongGame
         private readonly Jogador _jogador2;
         private Jogador? _vencedor;
         private int _esperaSaque;
+        private int _batidas;
 
         public SituacaoJogo Situacao { get; private set; }
 
@@ -31,7 +32,7 @@ namespace PongGame
 
             _jogador1 = new Jogador("Jogador 1", raquete1);
             _jogador2 = new Jogador("Jogador 2", raquete2);
-            _bola = new Bola(14, 6, 12);
+            _bola = new Bola(18, 6, 16);
 
             Reiniciar();
         }
@@ -83,8 +84,17 @@ namespace PongGame
             }
 
             _bola.Mover();
+
+            double velocidadeX = _bola.VelocidadeX;
+            double velocidadeY = _bola.VelocidadeY;
+
             VerificarColisaoRaquetes();
             VerificarColisaoBordas();
+
+            // Se a velocidade mudou, houve uma rebatida
+            if (velocidadeX != _bola.VelocidadeX || velocidadeY != _bola.VelocidadeY)
+                _batidas++;
+
             VerificarPonto();
         }
 
@@ -99,7 +109,8 @@ namespace PongGame
                 _jogador1.Pontuacao,
                 _jogador2.Pontuacao,
                 Situacao,
-                _vencedor?.Nome);
+                _vencedor?.Nome,
+                _batidas);
         }
 
         private static void MoverRaquete(Raquete raquete, bool cima, bool baixo)
