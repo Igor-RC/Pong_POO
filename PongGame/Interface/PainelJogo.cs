@@ -2,7 +2,7 @@ using System.Drawing.Drawing2D;
 
 namespace PongGame
 {
-    // Área de jogo: apenas desenha o estado recebido
+    // area de jogo
     public class PainelJogo : Panel
     {
         private EstadoJogo? _estado;
@@ -26,7 +26,7 @@ namespace PongGame
 
             Graphics g = e.Graphics;
 
-            // Ajusta o desenho à escala de tela do Windows (100%, 125%, 150%...)
+            // ajusta o desenho a escala de tela
             g.ScaleTransform(
                 ClientSize.Width / (float)Jogo.LarguraArea,
                 ClientSize.Height / (float)Jogo.AlturaArea);
