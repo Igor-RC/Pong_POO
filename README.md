@@ -1,4 +1,5 @@
 # Pong em C# com Windows Forms e Threads
+Pasta Google Drive: https://drive.google.com/drive/folders/1uuPxxirtpfVkCquejQkZWahuTZZKPhyg?usp=sharing
 
 Jogo Pong para dois jogadores, desenvolvido para a disciplina de Programação Orientada a Objetos.
 
@@ -56,7 +57,8 @@ dotnet run --project PongGame
 - `BeginInvoke` envia cada novo estado para a thread da interface.
 - Ao fechar a janela, o encerramento é sinalizado e `Join` aguarda o fim da thread.
 
-
+# Prévia do vídeo! 
+## O vídeo completo pode ser baixado ou acessado na pasta do Google Drive.
 
 https://github.com/user-attachments/assets/7485a26c-867d-49e3-bdfa-137df19baa66
 
