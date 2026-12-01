@@ -56,4 +56,8 @@ dotnet run --project PongGame
 - `BeginInvoke` envia cada novo estado para a thread da interface.
 - Ao fechar a janela, o encerramento é sinalizado e `Join` aguarda o fim da thread.
 
-https://github.com/Igor-RC/Pong_POO/raw/main/video2.mp4
+
+
+https://github.com/user-attachments/assets/7485a26c-867d-49e3-bdfa-137df19baa66
+
+
