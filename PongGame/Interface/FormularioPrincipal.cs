@@ -1,6 +1,6 @@
 namespace PongGame
 {
-    // Interface gráfica e interação com o usuário
+    // interface gráfica
     public class FormularioPrincipal : Form
     {
         private readonly MotorJogo _motor;
@@ -108,23 +108,23 @@ namespace PongGame
             _motor.PublicarEstado(); // desenha a tela inicial
         }
 
-        // Pode ser chamado pela thread do jogo: não acessa controles diretamente
+        // pode ser chamado pela thread do jogo
         private void AoAtualizarEstado(EstadoJogo estado)
         {
             if (IsDisposed || !IsHandleCreated) return;
 
             try
             {
-                // Envia a atualização para a thread da interface, sem esperar
+                // envia a atualizacao para a thread da interface, sem esperar
                 BeginInvoke(() => ExibirEstado(estado));
             }
             catch (InvalidOperationException)
             {
-                // A janela foi fechada durante o envio: nada a atualizar
+                // a janela foi fechada durante o envio: nada a atualizar
             }
         }
 
-        // Executado sempre na thread da interface
+        // executado sempre na thread da interface
         private void ExibirEstado(EstadoJogo estado)
         {
             _situacao = estado.Situacao;
@@ -141,7 +141,6 @@ namespace PongGame
             _som.Processar(estado);
         }
 
-        // Tecla pressionada (intercepta as setas antes do tratamento padrão do Windows)
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if (AtualizarTecla(keyData & Keys.KeyCode, true))
@@ -150,14 +149,12 @@ namespace PongGame
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
-        // Tecla solta
         protected override void OnKeyUp(KeyEventArgs e)
         {
             AtualizarTecla(e.KeyCode, false);
             base.OnKeyUp(e);
         }
 
-        // Se a janela perder o foco, solta todas as teclas
         protected override void OnDeactivate(EventArgs e)
         {
             _comandos = new Comandos();
@@ -165,7 +162,7 @@ namespace PongGame
             base.OnDeactivate(e);
         }
 
-        // Guardar o estado das teclas permite que os dois jogadores se movam ao mesmo tempo
+        // guarda o estado das teclas, permite que os dois jogadores se movam ao mesmo tempo
         private bool AtualizarTecla(Keys tecla, bool pressionada)
         {
             switch (tecla)
@@ -190,7 +187,7 @@ namespace PongGame
             return true;
         }
 
-        // Encerra a thread do jogo junto com a janela
+        // encerra a thread do jogo junto com a janela
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             _motor.EstadoAtualizado -= AoAtualizarEstado;
