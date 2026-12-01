@@ -5,26 +5,20 @@ Jogo Pong para dois jogadores, desenvolvido para a disciplina de Programação O
 
 ## Requisitos
 
-- Windows
 - .NET 10 SDK
-- Visual Studio com a carga de trabalho "Desenvolvimento para desktop com .NET"
+- Visual Studio 2026 com a carga de trabalho "Desenvolvimento para desktop com .NET"
 
 ## Como executar
 
 Pelo Visual Studio: abra `PongGame.slnx` e pressione **F5**.
 
-Pelo terminal, na pasta raiz do repositório:
-
-```
-dotnet run --project PongGame
-```
 
 ## Controles
 
 
- Jogador 1 -> W (cima) e S (baixo) 
- Jogador 2 -> Seta para cima e seta para baixo
- Partida   -> Botões Iniciar, Pausar/Continuar e Reiniciar
+ - Jogador 1 -> W (cima) e S (baixo) 
+ - Jogador 2 -> SETA para CIMA e SETA para BAIXO
+ - Partida:  botões INICIAR, PAUSAR e REINICIAR
 
 ## Regras
 
