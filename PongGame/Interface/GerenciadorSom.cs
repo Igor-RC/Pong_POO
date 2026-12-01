@@ -2,7 +2,7 @@
 
 namespace PongGame
 {
-    // Responsável por carregar e tocar os efeitos sonoros
+    // responsável por carregar e tocar os efeitos sonoros
     public class GerenciadorSom
     {
         private readonly SoundPlayer _batida = Carregar("batida.wav");
@@ -10,7 +10,7 @@ namespace PongGame
         private readonly SoundPlayer _vitoria = Carregar("vitoria.wav");
         private EstadoJogo? _anterior;
 
-        // Compara o estado atual com o anterior para saber o que aconteceu
+        // compara o estado atual com o anterior para saber o que aconteceu
         public void Processar(EstadoJogo atual)
         {
             if (_anterior != null)
