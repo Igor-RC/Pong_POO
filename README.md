@@ -28,8 +28,8 @@ dotnet run --project PongGame
 ## Regras
 
 - A bola rebate nas raquetes e nas bordas superior e inferior.
-- Quem deixa a bola passar cede um ponto ao adversário.
-- Vence quem fizer 5 pontos primeiro.
+- Quem deixa a bola passar dá um ponto ao adversário.
+- Vence quem fizer 11 pontos primeiro (Ping Pong).
 - A bola acelera um pouco a cada rebatida, até um limite.
 
 ## Organização
