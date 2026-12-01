@@ -25,7 +25,7 @@ namespace PongGame
             _velocidadeMaxima = velocidadeMaxima;
         }
 
-        // Coloca a bola no centro da área e sorteia uma nova direção
+        // coloca a bola no centro da área e sorteia uma nova direção
         public void Centralizar(int larguraArea, int alturaArea)
         {
             X = (larguraArea - Tamanho) / 2.0;
@@ -33,7 +33,7 @@ namespace PongGame
             XAnterior = X;
             YAnterior = Y;
 
-            // Ângulo entre 20 e 45 graus: evita trajetórias quase retas ou verticais
+            // angulo entre 20 e 45 graus
             double angulo = _aleatorio.Next(20, 46) * Math.PI / 180;
             int sentidoX = _aleatorio.Next(2) == 0 ? -1 : 1;
             int sentidoY = _aleatorio.Next(2) == 0 ? -1 : 1;
@@ -50,7 +50,7 @@ namespace PongGame
             Y += VelocidadeY;
         }
 
-        // Colisão com raquete: inverte a direção horizontal e acelera um pouco
+        // colisão com raquete: inverte a direção horizontal e acelera um pouco
         public void RebaterHorizontal(double novoX)
         {
             X = novoX;
@@ -62,7 +62,7 @@ namespace PongGame
             VelocidadeY *= fator;
         }
 
-        // Colisão com as bordas: inverte a direção vertical
+        // colisão com as bordas: inverte a direção vertical
         public void RebaterVertical(double novoY)
         {
             Y = novoY;
