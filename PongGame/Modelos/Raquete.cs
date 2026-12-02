@@ -10,7 +10,6 @@ namespace PongGame
 
         // retangulo ocupado pela raquete
         public Rectangle Limites => new Rectangle(X, Y, Largura, Altura);
-
         public Raquete(int x, int y, int largura, int altura, int velocidade)
         {
             X = x;
