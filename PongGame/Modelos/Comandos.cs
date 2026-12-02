@@ -6,3 +6,4 @@ namespace PongGame
         bool Jogador2Cima,
         bool Jogador2Baixo);
 }
+
