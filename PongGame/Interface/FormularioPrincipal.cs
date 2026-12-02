@@ -59,7 +59,6 @@ namespace PongGame
                 _lblPlacar, _painel, _btnIniciar, _btnPausar, _btnReiniciar, lblAjuda
             });
 
-
             var logo = new PictureBox
             {
                 Location = new Point(20, 10),
