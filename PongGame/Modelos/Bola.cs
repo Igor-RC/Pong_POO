@@ -24,7 +24,6 @@ namespace PongGame
             _velocidadeInicial = velocidadeInicial;
             _velocidadeMaxima = velocidadeMaxima;
         }
-
         // coloca a bola no centro da área e sorteia uma nova direcao
         public void Centralizar(int larguraArea, int alturaArea)
         {
