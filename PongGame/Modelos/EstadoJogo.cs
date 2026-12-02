@@ -1,7 +1,5 @@
 namespace PongGame
 {
-    // "Fotografia" imutável da partida. A interface desenha a partir dela,
-    // sem acessar os objetos que a thread do jogo está modificando.
     public record EstadoJogo(
         Rectangle Bola,
         Rectangle Raquete1,
