@@ -48,7 +48,6 @@ namespace PongGame
             };
 
             if (mensagem.Length == 0) return;
-
             using var fonte = new Font(
                 "Segoe UI", 28, FontStyle.Bold, GraphicsUnit.Pixel);
             using var formato = new StringFormat { Alignment = StringAlignment.Center };
