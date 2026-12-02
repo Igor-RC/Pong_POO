@@ -1,6 +1,6 @@
 namespace PongGame
 {
-    // Controla as regras, as colisões, a pontuação e o andamento da partida
+    // controla o jogo
     public class Jogo
     {
         public const int LarguraArea = 800;
@@ -68,7 +68,6 @@ namespace PongGame
             Situacao = SituacaoJogo.Parado;
         }
 
-        // Avança um passo (quadro) da partida
         public void Atualizar(Comandos comandos)
         {
             if (Situacao != SituacaoJogo.EmAndamento) return;
@@ -76,7 +75,7 @@ namespace PongGame
             MoverRaquete(_jogador1.Raquete, comandos.Jogador1Cima, comandos.Jogador1Baixo);
             MoverRaquete(_jogador2.Raquete, comandos.Jogador2Cima, comandos.Jogador2Baixo);
 
-            // As raquetes se movem, mas a bola aguarda no centro antes do saque
+            // as raquetes se movem, mas a bola aguarda no centro antes do saque
             if (_esperaSaque > 0)
             {
                 _esperaSaque--;
@@ -91,7 +90,7 @@ namespace PongGame
             VerificarColisaoRaquetes();
             VerificarColisaoBordas();
 
-            // Se a velocidade mudou, houve uma rebatida
+            // se a velocidade mudou, houve uma rebatida
             if (velocidadeX != _bola.VelocidadeX || velocidadeY != _bola.VelocidadeY)
                 _batidas++;
 
@@ -123,7 +122,7 @@ namespace PongGame
         {
             if (_bola.VelocidadeX < 0)
             {
-                // Face direita da raquete esquerda
+                // face direita da raquete esquerda
                 double face = _jogador1.Raquete.Limites.Right;
 
                 if (_bola.XAnterior >= face && _bola.X <= face &&
@@ -134,7 +133,7 @@ namespace PongGame
             }
             else
             {
-                // Posição X da bola quando encosta na raquete direita
+                // posição X da bola quando encosta na raquete direita
                 double face = _jogador2.Raquete.Limites.Left - _bola.Tamanho;
 
                 if (_bola.XAnterior <= face && _bola.X >= face &&
@@ -145,8 +144,6 @@ namespace PongGame
             }
         }
 
-        // Calcula a altura da bola no instante em que cruzou a face da raquete.
-        // Assim a bola não atravessa a raquete, mesmo em alta velocidade.
         private bool AlcancaRaquete(Raquete raquete, double xContato)
         {
             double fracao = (xContato - _bola.XAnterior) / (_bola.X - _bola.XAnterior);
