@@ -74,7 +74,6 @@ namespace PongGame
 
             MoverRaquete(_jogador1.Raquete, comandos.Jogador1Cima, comandos.Jogador1Baixo);
             MoverRaquete(_jogador2.Raquete, comandos.Jogador2Cima, comandos.Jogador2Baixo);
-
             // as raquetes se movem, mas a bola aguarda no centro antes do saque
             if (_esperaSaque > 0)
             {
